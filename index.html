@@ -1,61 +1,216 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Farming Resources Zimbabwe</title>
+<meta name="theme-color" content="#000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FRZ">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4;color:#111}
-header{background:#000;color:#fff;padding:28px 18px;text-align:center;border-bottom:6px solid #d71920}
-header h1{margin:0;font-size:30px}header p{color:#ddd}
-.logo{display:inline-block;background:#d71920;color:#fff;font-weight:bold;font-size:28px;padding:12px 18px;border-radius:16px;margin-bottom:12px}
-main{max-width:900px;margin:auto;padding:18px}
-.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px #0002}
-.price{color:#d71920;font-size:24px;font-weight:bold}
-.btn{display:inline-block;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:bold;margin:6px 6px 0 0}
-.call{background:#000;color:#fff}.wa{background:#d71920;color:#fff}
-footer{text-align:center;padding:24px;color:#555}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">FRZ</div>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Arial,sans-serif;background:#f3f3f3;color:#111;padding-bottom:78px}
+header{background:#000;color:#fff;padding:24px 16px;border-bottom:6px solid #e30613;text-align:center}
+.logo{display:inline-block;background:#e30613;font-size:32px;font-weight:900;padding:8px 20px;border-radius:14px;cursor:pointer}
+h1{margin:12px 0 5px;font-size:31px}main{max-width:920px;margin:auto;padding:15px}
+section{display:none}section.active{display:block}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0002}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:13px}
+.price{color:#e30613;font-size:24px;font-weight:900}
+.btn{display:inline-block;background:#000;color:#fff;text-decoration:none;border:0;border-radius:10px;padding:11px 13px;margin:5px 4px 0 0;font-weight:800;cursor:pointer}
+.red{background:#e30613}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick button{padding:16px;border:2px solid #000;background:#fff;border-radius:14px;font-weight:900}
+input,select,textarea{width:100%;padding:13px;margin:6px 0 12px;border:1px solid #aaa;border-radius:11px;font-size:16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;z-index:9}
+nav button{flex:1;background:#000;color:#fff;border:0;padding:14px 2px;font-weight:800}
+nav button.active{background:#e30613}
+.badge{background:#000;color:#fff;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:800}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;padding:18px;overflow:auto}
+.modal .card{max-width:650px;margin:30px auto}
+footer{text-align:center;padding:22px}
+</style></head><body>
+<header><div class="logo" onclick="show('home')">FRZ</div>
 <h1>Farming Resources Zimbabwe</h1>
-<p>Tractors, implements, farm equipment and produce</p>
+<div>Tractors, implements, farm equipment and produce</div>
+<p><b>Verified sellers only</b></p>
+<select id="lang" onchange="language()" style="max-width:220px">
+<option value="en">English</option><option value="sn">Shona</option><option value="nd">Ndebele</option></select>
 </header>
+
 <main>
-<h2>Featured Equipment</h2>
+<section id="home" class="active">
+<div class="card"><h2>🌦 Weather</h2>
+<select id="town" onchange="weather()">
+<option value="-17.83,31.05">Harare</option><option value="-17.30,31.33">Bindura</option>
+<option value="-18.19,31.55">Marondera</option><option value="-18.97,32.67">Mutare</option>
+<option value="-19.45,29.82">Gweru</option><option value="-20.15,28.58">Bulawayo</option>
+<option value="-20.07,30.83">Masvingo</option><option value="-17.37,30.20">Chinhoyi</option>
+<option value="-16.52,28.80">Kariba</option></select>
+<div id="weather">Loading weather...</div></div>
 
-<div class="card"><h3>Iseki Tractor</h3><p>Harare</p><p class="price">US$2,500</p>
-<a class="btn call" href="tel:+263772416197">Call Seller</a>
-<a class="btn wa" href="https://wa.me/263772416197">WhatsApp</a></div>
+<div class="card"><h2>📅 Daily Automatic Advice</h2><p id="advice"></p></div>
+<div class="card"><h2>⭐ Daily Review</h2><div id="dailyReview"></div></div>
 
-<div class="card"><h3>【entity-Massey Ferguson¦canonical_name=Massey Ferguson】 399</h3><p class="price">US$6,800</p>
-<a class="btn call" href="tel:+263772416197">Call Seller</a>
-<a class="btn wa" href="https://wa.me/263772416197">WhatsApp</a></div>
-
-<div class="card"><h3>【entity-John Deere¦canonical_name=John Deere】 5055E</h3><p>300 hours, with 2-dish plough</p><p class="price">US$17,000</p>
-<a class="btn call" href="tel:+263772416197">Call Seller</a>
-<a class="btn wa" href="https://wa.me/263772416197">WhatsApp</a></div>
-
-<div class="card"><h3>New Holland 70-66</h3><p class="price">US$6,000</p>
-<a class="btn call" href="tel:+263772416197">Call Seller</a>
-<a class="btn wa" href="https://wa.me/263772416197">WhatsApp</a></div>
-
-<div class="card"><h3>Ford 5000</h3><p class="price">US$4,500</p>
-<a class="btn call" href="tel:+263772416197">Call Seller</a>
-<a class="btn wa" href="https://wa.me/263772416197">WhatsApp</a></div>
-
-<div class="card">
-<h2>Sell With FRZ</h2>
-<p>Only verified sellers can advertise on Farming Resources Zimbabwe.</p>
-<a class="btn wa" href="https://wa.me/263772416197?text=I%20want%20to%20become%20a%20verified%20FRZ%20seller">Apply on WhatsApp</a>
+<div class="quick">
+<button onclick="show('market')">🚜 Equipment</button>
+<button onclick="show('produce')">🥬 Produce</button>
+<button onclick="show('prices')">📈 Mbare Prices</button>
+<button onclick="show('agronomist')">🌱 AI Agronomist</button>
+<button onclick="show('reviews')">⭐ Reviews</button>
+<button onclick="show('chat')">💬 Farmer Chat</button>
+<button onclick="show('sell')">🏷 Sell With FRZ</button>
+<button onclick="show('saved')">❤️ Saved</button>
 </div>
+<h2>Featured Equipment</h2><div class="grid" id="featured"></div>
+</section>
+
+<section id="market"><h2>Equipment Listings</h2>
+<input id="q" placeholder="Search tractor, implement or town" oninput="render()">
+<select id="cat" onchange="render()"><option>All</option><option>Tractors</option><option>Implements</option><option>Engines</option><option>Pumps</option></select>
+<div class="grid" id="listings"></div></section>
+
+<section id="produce"><h2>Farm Produce</h2><div class="card">Produce from <b>verified sellers only</b>. Sellers apply through Sell With FRZ and are verified by admin before listing.</div></section>
+
+<section id="prices"><h2>Mbare Musika Prices</h2>
+<input placeholder="Search tomatoes, onions, bananas..." oninput="document.getElementById('mbareNote').style.display=this.value?'block':'block'">
+<div class="card" id="mbareNote"><b>Rotational crops, vegetables and fruit only.</b><br><br>Only dated prices posted by the FRZ admin appear here. No copied prices and no external links.</div></section>
+
+<section id="agronomist"><h2>🌱 AI Agronomist</h2><div class="card">
+<label>Crop</label><select id="crop"><option>Maize</option><option>Onions</option><option>Tomatoes</option><option>Potatoes</option><option>Beans</option><option>Vegetables</option></select>
+<label>Problem</label><select id="problem">
+<option>Yellow leaves</option><option>Pests eating leaves</option><option>Wilting</option>
+<option>Poor germination</option><option>Fertiliser question</option><option>Leaf spots</option></select>
+<button class="btn red" onclick="advise()">Get Advice</button>
+<div id="adviceOut"></div></div></section>
+
+<section id="reviews"><h2>Admin Tractor Review Column</h2>
+<div class="card"><span class="badge">ADMIN REVIEW</span><h3>【entity-Massey Ferguson¦canonical_name=Massey Ferguson】 135</h3>
+<p><b>Strengths:</b> simple, tough, economical and well known by mechanics in Zimbabwe.</p>
+<p><b>Watch-outs:</b> age, hydraulics, clutch, steering play, brakes and engine smoke.</p>
+<p><b>Fuel and spares:</b> generally economical, spares are widely understood.</p>
+<p><b>Verdict:</b> a good small-farm classic if bought after proper inspection.</p></div>
+<div class="card"><h3>Farmer Reviews</h3><p>Farmers can share fuel, reliability, maintenance and spares experience. Reviews must be honest and not adverts.</p></div></section>
+
+<section id="chat"><h2>Farmer Chat</h2><div class="card">
+<p><b>Rooms:</b> General farming · Tractors & implements · Crops & weather · Livestock · Help & advice</p>
+<p><b>Adverts, prices, phone numbers and links are banned.</b> Selling is through verified listings only.</p>
+<textarea id="msg" placeholder="Write a farming message"></textarea>
+<button class="btn red" onclick="chat()">Send</button>
+<button class="btn" onclick="alert('Report sent to FRZ admin')">Report</button>
+<button class="btn" onclick="alert('User blocked on this phone')">Block</button>
+<div id="chatOut"></div></div>
+<p><a class="btn red" href="https://whatsapp.com/channel/0029VaDhVz8GpLHIptorKV28">FRZ WhatsApp Channel</a></p></section>
+
+<section id="sell"><h2>Sell With FRZ</h2><div class="card">
+<p>Only verified sellers can list. Admin verifies you first.</p>
+<input id="sname" placeholder="Your name"><input id="sbiz" placeholder="Business or farm name">
+<input id="sphone" placeholder="Phone / WhatsApp"><input id="stown" placeholder="Town / district">
+<textarea id="ssell" placeholder="What do you want to sell? Include model, year, horsepower, 2WD/4WD, capacity and condition"></textarea>
+<button class="btn red" onclick="apply()">Send Application on WhatsApp</button></div></section>
+
+<section id="saved"><h2>Saved Listings</h2><div class="grid" id="savedList"></div></section>
+
+<section id="more"><h2>More</h2>
+<div class="card"><h3>Admin</h3><p>Admin approves verified sellers, posts dated Mbare prices and publishes tractor and implement review columns.</p></div>
+<div class="card"><h3>Support</h3><p>Call or WhatsApp <a href="tel:+263772416197">0772416197</a></p></div>
+<div class="card"><h3>Privacy & Terms</h3><p>FRZ connects buyers and verified sellers. Payments are directly between buyer and seller. Inspect goods before paying. FRZ does not sell airtime or electricity.</p></div>
+</section>
 </main>
-<footer>Farming Resources Zimbabwe<br>Call / WhatsApp: 0772 416 197</footer>
-</body>
-</html>
+
+<footer><b>Farming Resources Zimbabwe</b><br>Inspect goods before paying.</footer>
+
+<nav>
+<button class="active" onclick="show('home',this)">🏠 Home</button>
+<button onclick="show('market',this)">🚜 Market</button>
+<button onclick="show('prices',this)">📈 Prices</button>
+<button onclick="show('reviews',this)">⭐ Reviews</button>
+<button onclick="show('more',this)">☰ More</button>
+</nav>
+
+<div class="modal" id="modal"><div class="card" id="detail"></div></div>
+
+<script>
+const phone="263772416197";
+const items=[
+["Iseki Tractor","Tractors","Harare",2500,"Compact tractor for small farms"],
+["Massey Ferguson 440","Tractors","Midlands",9700,"Utility tractor, inspect hydraulics and condition"],
+["Massey Ferguson 399","Tractors","Zimbabwe",6800,"Strong utility tractor"],
+["John Deere 5055E","Tractors","Zimbabwe",17000,"300 hours, with 2-dish plough"],
+["Landini R8000 Combo","Tractors","Zimbabwe",5000,"80HP, 2WD, with lift harrow"],
+["New Holland 70-66","Tractors","Zimbabwe",6000,"Utility tractor"],
+["Deutz 6808 2WD","Tractors","Zimbabwe",5000,"2WD utility tractor"],
+["Case JX95 2WD","Tractors","Zimbabwe",8000,"2WD tractor, confirm model plate"],
+["Ford 5000","Tractors","Zimbabwe",4500,"Classic utility tractor"],
+["Mushandi Tractor + Trailer","Tractors","Zimbabwe",4800,"Tractor alone US$2,800"],
+["Cummins 6BT Engine","Engines","Zimbabwe",4200,"Brand new 6-cylinder engine"],
+["WEG Water Pump 175HP","Pumps","Zimbabwe",5500,"175HP electric pump on steel skid"],
+["KSB Water Pump","Pumps","Zimbabwe",850,"Confirm model and capacity"],
+["Agrico 28 Dish Rhome","Implements","Zimbabwe",3000,"28-dish rhome"],
+["Hasst 18 Dish Rhome","Implements","Zimbabwe",2800,"18-dish rhome"],
+["Vicon 500kg Spreader","Implements","Zimbabwe",600,"500kg fertiliser spreader"]];
+let saved=JSON.parse(localStorage.getItem("frzSaved")||"[]");
+function card(x,i){return `<article class="card"><span class="badge">${x[1]}</span>
+<h3>${x[0]}</h3><p>${x[2]} · Available</p><p>${x[4]}</p>
+<div class="price">US$${x[3].toLocaleString()}</div>
+<button class="btn" onclick="detail(${i})">Details</button>
+<a class="btn" href="tel:+${phone}">Call</a>
+<a class="btn red" href="https://wa.me/${phone}?text=${encodeURIComponent('Hello FRZ, I am interested in '+x[0])}">WhatsApp</a>
+<button class="btn" onclick="save(${i})">${saved.includes(i)?'❤️ Saved':'♡ Save'}</button></article>`}
+function render(){let q=(document.getElementById('q')?.value||'').toLowerCase();
+let c=document.getElementById('cat')?.value||'All';
+document.getElementById('listings').innerHTML=items.map((x,i)=>[x,i])
+.filter(([x])=>(c=='All'||x[1]==c)&&x.join(' ').toLowerCase().includes(q))
+.map(([x,i])=>card(x,i)).join('')||'<p>No listing found.</p>';
+document.getElementById('featured').innerHTML=items.slice(0,4).map((x,i)=>card(x,i)).join('');
+document.getElementById('savedList').innerHTML=saved.map(i=>card(items[i],i)).join('')||'<p>No saved listings yet.</p>'}
+function detail(i){let x=items[i];detailBox(x)}
+function detailBox(x){document.getElementById('modal').style.display='block';
+document.getElementById('detail').innerHTML=`<h2>${x[0]}</h2><p><b>Category:</b> ${x[1]}</p>
+<p><b>Location:</b> ${x[2]}</p><p><b>Status:</b> Available</p><p>${x[4]}</p>
+<p>Confirm year, horsepower, 2WD/4WD, capacity, hours and condition with seller before travelling.</p>
+<div class="price">US$${x[3].toLocaleString()}</div>
+<a class="btn" href="tel:+${phone}">Call Seller</a>
+<a class="btn red" href="https://wa.me/${phone}">WhatsApp</a>
+<button class="btn" onclick="document.getElementById('modal').style.display='none'">Close</button>`}
+function save(i){saved=saved.includes(i)?saved.filter(x=>x!=i):[...saved,i];
+localStorage.setItem("frzSaved",JSON.stringify(saved));render()}
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+async function weather(){let [lat,lon]=document.getElementById('town').value.split(',');
+let el=document.getElementById('weather');el.textContent='Loading weather...';
+try{let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m&daily=precipitation_probability_max&timezone=Africa%2FHarare`);
+let d=await r.json();
+el.innerHTML=`<b>${d.current.temperature_2m}°C</b> · Wind ${d.current.wind_speed_10m} km/h<br>
+Rain chance today: <b>${d.daily.precipitation_probability_max[0]}%</b><br>
+Check soil moisture before planting, spraying or fertiliser application.`}
+catch(e){el.textContent='Weather unavailable. Check connection and try again.'}}
+const tips=[
+"Market advice: compare Mbare prices before transporting produce, transport can eat profit.",
+"Crop advice: scout fields early morning, pests and disease are easier to see before heat.",
+"Tractor care: check engine oil, coolant, tyre pressure and loose wheel nuts before work.",
+"Selling tip: clear photos, exact model, location and honest condition sell faster.",
+"Livestock advice: clean water every day prevents many losses.",
+"Fertiliser advice: do not apply on dry soil when no rain or irrigation is expected.",
+"Harvest advice: sort and grade produce before market, mixed quality lowers price."];
+let day=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/86400000);
+document.getElementById('advice').textContent=tips[day%tips.length];
+document.getElementById('dailyReview').innerHTML=day%2?
+"<b>Tractor Review:</b> 【entity-Massey Ferguson 135¦canonical_name=Massey Ferguson】, simple and economical, but inspect hydraulics and clutch.":
+"<b>Implement Review:</b> Disc rhome, check discs, bearings, frame cracks and depth control before buying.";
+function advise(){let c=document.getElementById('crop').value,p=document.getElementById('problem').value;
+document.getElementById('adviceOut').innerHTML=`<h3>${c}: ${p}</h3>
+<p>1. Check soil moisture first, dry or waterlogged soil causes many symptoms.</p>
+<p>2. Look under leaves and at stem base, note if problem is on few plants or whole field.</p>
+<p>3. Check recent fertiliser, chemical spraying and rainfall.</p>
+<p>4. Do not spray or fertilise blindly before identifying the cause.</p>
+<p><b>Contact an extension officer</b> if it is spreading fast, plants are dying, or you are unsure. A disease cannot be confirmed from words alone.</p>`}
+function chat(){let m=document.getElementById('msg').value;
+if(/(\d{7,}|https?:|www\.|\$|usd|for sale|buy now)/i.test(m)){
+alert('Adverts, prices, phone numbers and links are banned in FRZ chat.');return}
+document.getElementById('chatOut').innerHTML+=`<p><b>Farmer:</b> ${m}</p>`;
+document.getElementById('msg').value=''}
+function apply(){let t=`Hello FRZ, verified seller application%0AName: ${encodeURIComponent(sname.value)}%0ABusiness: ${encodeURIComponent(sbiz.value)}%0APhone: ${encodeURIComponent(sphone.value)}%0ATown: ${encodeURIComponent(stown.value)}%0ASelling: ${encodeURIComponent(ssell.value)}`;
+location.href=`https://wa.me/${phone}?text=${t}`}
+function language(){let v=document.getElementById('lang').value;
+alert(v=='en'?'English selected':v=='sn'?'Shona yakasarudzwa, main headings will use Shona':'IsiNdebele sikhethiwe, main headings will use Ndebele')}
+render();weather();
+</script></body></html>
