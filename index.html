@@ -1,86 +1,31 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Farming Resources Zimbabwe</title>
-<meta name="theme-color" content="#000000">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="FRZ">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="apple-touch-icon.png">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Arial,sans-serif;background:#f4f4f4;color:#111;padding-bottom:86px}
-header{background:#000;color:#fff;padding:18px 16px 22px;border-bottom:5px solid #e30613;position:sticky;top:0;z-index:5}
-.logo{display:flex;align-items:center;gap:12px}.badge{background:#e30613;color:#fff;font-weight:900;font-size:28px;padding:10px 14px;border-radius:16px}
-h1{font-size:21px;margin:0;line-height:1.15}.sub{color:#ddd;font-size:13px;margin-top:4px}
-main{padding:16px;max-width:760px;margin:auto}.page{display:none}.page.active{display:block}
-.hero{background:#000;color:#fff;border-radius:24px;padding:22px;margin-bottom:16px}.hero h2{margin:0 0 8px;font-size:28px}.hero p{color:#ddd}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 2px 10px #0001}
-.tile{font-size:30px}.card b{display:block;margin:8px 0 4px}.small{font-size:13px;color:#555}
-.btn{display:block;background:#e30613;color:#fff;text-align:center;text-decoration:none;padding:13px;border-radius:14px;font-weight:800;margin-top:12px;border:0;width:100%}
-.btn.black{background:#000}.price{color:#e30613;font-size:22px;font-weight:900}
-nav{position:fixed;left:0;right:0;bottom:0;background:#000;display:flex;z-index:9;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:0;color:#fff;padding:11px 2px;font-size:12px}nav button.active{color:#ff3b47;font-weight:900}
-input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;border-radius:13px;margin:7px 0}
-#splash{position:fixed;inset:0;background:#000;color:#fff;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
-#splash img{width:150px;height:150px;object-fit:cover;border-radius:34px}
-#splash .fallback{background:#e30613;padding:22px 30px;border-radius:26px;font-size:58px;font-weight:900}
-#splash h2{font-size:32px;margin:22px 0 6px}.stripes{color:#e30613;font-size:28px;letter-spacing:6px}
-</style></head>
-<body>
-<div id="splash" onclick="this.remove()">
-<img src="apple-touch-icon.png" onerror="this.outerHTML='<div class=fallback>FRZ</div>'">
-<h2>Farming Resources<br>Zimbabwe</h2><div class="stripes">///</div>
-<p>Market • Prices • Weather • Reviews</p>
-</div>
-<script>setTimeout(()=>document.getElementById('splash')?.remove(),2400)</script>
-
-<header><div class="logo"><div class="badge">FRZ</div><div>
-<h1>Farming Resources Zimbabwe</h1><div class="sub">Verified sellers • Buyers pay seller direct</div>
-</div></div></header>
-
-<main>
-<section id="home" class="page active">
-<div class="hero"><h2>Welcome to FRZ</h2><p>Tractors, implements, produce prices, weather and farmer help in one app.</p>
-<a class="btn" href="https://whatsapp.com/channel/0029VaDhVz8GpLHIptorKV28">Join WhatsApp Channel</a></div>
-<div class="grid">
-<div class="card" onclick="show('market')"><div class="tile">🚜</div><b>Marketplace</b><span class="small">Tractors and implements</span></div>
-<div class="card" onclick="show('prices')"><div class="tile">🥬</div><b>Mbare Prices</b><span class="small">Crops, fruit, vegetables</span></div>
-<div class="card" onclick="show('weather')"><div class="tile">🌦️</div><b>Weather</b><span class="small" id="homeWeather">Loading Harare...</span></div>
-<div class="card" onclick="show('ai')"><div class="tile">🌱</div><b>AI Agronomist</b><span class="small">Ask farming questions</span></div>
-<div class="card" onclick="show('reviews')"><div class="tile">⭐</div><b>Tractor Reviews</b><span class="small">Admin review column</span></div>
-<div class="card" onclick="show('more')"><div class="tile">💬</div><b>Farmer Chat</b><span class="small">No adverts in chat</span></div>
-</div>
-<h3>Featured listings</h3><div id="featured"></div>
-</section>
-
-<section id="market" class="page"><h2>Marketplace</h2>
-<input id="search" placeholder="Search tractor, pump, plough..." oninput="render()">
-<div id="listings"></div></section>
-
-<section id="prices" class="page"><h2>Mbare Musika Prices</h2>
-<div class="card"><b>Daily prices coming from admin</b><p class="small">Rotational crops, vegetables and fruit only. Prices are posted with date, item, unit and low to high price.</p></div>
-</section>
-
-<section id="weather" class="page"><h2>Weather</h2><div class="card" id="weatherBox">Loading...</div></section>
-
-<section id="ai" class="page"><h2>AI Agronomist</h2>
-<div class="card"><textarea id="q" rows="4" placeholder="Example: my maize leaves are yellowing"></textarea>
-<button class="btn" onclick="ask()">Ask</button><p id="answer" class="small"></p></div></section>
-
-<section id="reviews" class="page"><h2>Admin Tractor Review Column</h2>
-<div class="card"><b>Massey Ferguson 135</b><p class="small">Studied-experience review: simple, economical, easy spares in Zimbabwe, good for small farms, ploughing and trailers. Watch clutch, hydraulics and steering wear before buying.</p></div>
-<div class="card"><b>Daily advice</b><p class="small">Check oil, water, tyre pressure and wheel nuts before field work. Never pay for a tractor you have not seen.</p></div>
-</section>
-
-<section id="more" class="page"><h2>More</h2>
-<div class="card"><b>Farmer Chat</b><p class="small">Discussion only. Selling adverts, prices and phone numbers are not allowed in chat. Use Marketplace listings.</p></div>
-<div class="card"><b>Sell on FRZ</b><p class="small">Verified sellers only, approved by admin.</p>
-<a class="btn black" href="https://wa.me/263772416197">WhatsApp Admin 0772416197</a></div>
-<div class="card"><b>Safety</b><p class="small">Inspect before paying. Payments are directly between buyer and seller.</p></div>
-</section>
-</main>
-
-<nav>
-<button
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Farming Resources Zimbabwe</title><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FRZ"><style>*{box-sizing:border-box;font-family:-apple-system,Arial}body{margin:0;background:#f2f2f2;padding-bottom:80px}header{background:#000;color:#fff;padding:calc(env(safe-area-inset-top) + 20px) 16px 16px;border-bottom:5px solid #e30613;display:flex;gap:12px;align-items:center}.logo{background:#e30613;border-radius:14px;padding:12px;font-weight:900;font-size:24px}h1{font-size:22px;margin:0}header p{margin:4px 0;color:#ddd;font-size:13px}main{padding:14px;max-width:760px;margin:auto}.hero,.panel{background:#fff;border-radius:22px;padding:20px;margin:12px 0}.hero{background:#000;color:#fff}.btn{display:block;text-align:center;background:#e30613;color:#fff;border:0;border-radius:14px;padding:15px;font-weight:800;text-decoration:none;width:100%;margin-top:10px;font-size:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#fff;border-radius:20px;padding:18px;cursor:pointer}.card p,.muted{color:#666}.icon{font-size:34px}.listing{background:#fff;border-radius:18px;padding:14px;margin:10px 0;display:flex;gap:12px;cursor:pointer}.thumb{width:72px;height:72px;background:#111;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:36px;flex:none}.price{color:#e30613;font-weight:900;font-size:19px}input,select,textarea{width:100%;padding:14px;border:1px solid #ccc;border-radius:12px;margin:6px 0 12px;font-size:16px}nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;background:none;border:0;color:#fff;padding:12px 2px;font-weight:700}.page{display:none}.page.on{display:block}.tag{background:#ffe1e3;color:#b00010;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:800}.chatbox{height:300px;overflow:auto;background:#fff;border-radius:16px;padding:12px}.msg{background:#eee;border-radius:14px;padding:10px;margin:8px 0}dialog{border:0;border-radius:22px;width:92%;max-width:560px}</style></head><body>
+<header><div class="logo">FRZ</div><div><h1>Farming Resources Zimbabwe</h1><p>Verified sellers • Buyers pay seller direct</p></div></header><main>
+<section id="home" class="page on"><div class="hero"><h2>Welcome to FRZ</h2><p>Tractors, implements, produce prices, weather and farmer help in one app.</p><a class="btn" href="https://whatsapp.com/channel/0029VaDhVz8GpLHIptorKV28">Join WhatsApp Channel</a></div><div class="panel"><span class="tag">DAILY ADVICE</span><h3 id="advice"></h3></div><div class="grid" id="menu"></div><h2>Featured listings</h2><div id="featured"></div></section>
+<section id="market" class="page"><h2>Marketplace</h2><input id="q" placeholder="Search tractor, pump, plough" oninput="render()"><select id="cat" onchange="render()"><option value="">All</option><option>Tractors</option><option>Implements</option><option>Pumps & Engines</option></select><div id="listings"></div></section>
+<section id="prices" class="page"><h2>Mbare Musika Prices</h2><p class="muted">Rotational crops, fruit and vegetables only. Dated prices posted by Admin only.</p><div class="panel">🥬 <b>Vegetables</b><p class="muted">Awaiting today's Admin update.</p></div><div class="panel">🍅 <b>Fruit</b><p class="muted">Awaiting today's Admin update.</p></div><div class="panel">🌽 <b>Rotational crops</b><p class="muted">Awaiting today's Admin update.</p></div><a class="btn" href="https://wa.me/263772416197?text=Hello%20FRZ%20send%20today%27s%20Mbare%20prices">Ask Admin today's prices</a></section>
+<section id="weather" class="page"><h2>Weather</h2><select id="town" onchange="loadW()"><option>Harare</option><option>Bulawayo</option><option>Mutare</option><option>Gweru</option><option>Masvingo</option><option>Bindura</option><option>Marondera</option><option>Chinhoyi</option></select><div class="panel" id="wbox">Loading...</div></section>
+<section id="ai" class="page"><h2>AI Agronomist</h2><div class="panel"><textarea id="aiq" placeholder="Ask about maize, onions, tomatoes, pests, fertiliser, tractors"></textarea><button class="btn" onclick="ask()">Ask</button><p id="aia"></p></div></section>
+<section id="reviews" class="page"><h2>Admin Review Column</h2><div class="panel" id="rev"></div><p class="muted">Studied-experience reviews, tractor and implement alternating daily.</p></section>
+<section id="chat" class="page"><h2>Farmer Chat</h2><p class="muted">Adverts, prices, phone numbers and links blocked automatically.</p><div class="chatbox" id="chatbox"></div><input id="cname" placeholder="Name and area"><input id="cmsg" placeholder="Farming message"><button class="btn" onclick="sendChat()">Send</button></section>
+<section id="sell" class="page"><h2>Sell on FRZ</h2><p class="muted">Verified sellers only. Sends to Admin on WhatsApp for verification.</p><div class="panel"><select id="stype"><option>Equipment</option><option>Produce</option></select><input id="stitle" placeholder="Title"><input id="sprice" placeholder="Price USD"><input id="sloc" placeholder="Town"><input id="sphone" placeholder="Phone"><input id="shp" placeholder="Horsepower"><input id="syear" placeholder="Year"><select id="sdrive"><option value="">Wheel drive</option><option>2WD</option><option>4WD</option></select><input id="scap" placeholder="Capacity"><textarea id="sdesc" placeholder="Condition and details"></textarea><button class="btn" onclick="sell()">Send to Admin</button></div></section>
+<section id="contact" class="page"><h2>Contact FRZ</h2><div class="panel"><p><b>0772416197</b></p><a class="btn" href="tel:+263772416197">Call</a><a class="btn" href="https://wa.me/263772416197">WhatsApp</a></div><div class="panel"><b>Language</b><select><option>English</option><option>Shona</option><option>Ndebele</option></select><p class="muted">Inspect before paying. Buyer pays seller direct.</p></div></section></main>
+<dialog id="dlg"><div id="db"></div><button class="btn" onclick="dlg.close()">Close</button></dialog>
+<nav><button onclick="go('home')">🏠<br>Home</button><button onclick="go('market')">🚜<br>Tractors</button><button onclick="go('prices')">🥬<br>Prices</button><button onclick="go('chat')">💬<br>Chat</button><button onclick="go('contact')">📞<br>Contact</button></nav>
+<script>
+const L=[["Iseki Tractor",2500,"Harare","Tractors","Compact Japanese tractor."],["【entity-Massey Ferguson¦canonical_name=Massey Ferguson】 440",9700,"Midlands","Tractors","Strong MF workhorse."],["【entity-Massey Ferguson¦canonical_name=Massey Ferguson】 399",6800,"Zimbabwe","Tractors","100hp class, good spares."],["John Deere 5055E + 2 Dish Plough",17000,"Zimbabwe","Tractors","55hp, 300 hours, with plough."],["【entity-New Holland¦canonical_name=New Holland】 70-66",6000,"Zimbabwe","Tractors","70hp class, reliable."],["Deutz 6808 2WD",5000,"Zimbabwe","Tractors","2WD workhorse."],["Ford 5000",4500,"Zimbabwe","Tractors","Easy maintenance."],["Case JX95 2WD",8000,"Zimbabwe","Tractors","95hp class 2WD."],["Landini R8000 + Lift Harrow",5000,"Zimbabwe","Tractors","80hp 2WD combo."],["Mushandi Tractor + Trailer",4800,"Zimbabwe","Tractors","Tractor alone US$2,800."],["Agrico 28 Dish Rhome",3000,"Zimbabwe","Implements","28 dish harrow."],["Hasst 18 Dish Rhome",2800,"Zimbabwe","Implements","18 dish harrow."],["Vicon 500kg Spreader",600,"Zimbabwe","Implements","500kg spreader."],["Cummins 6BT Brand New",4200,"Zimbabwe","Pumps & Engines","6 cylinder brand new."],["WEG Pump 175HP",5500,"Zimbabwe","Pumps & Engines","175HP electric pump."],["KSB Pump",850,"Zimbabwe","Pumps & Engines","Irrigation pump."]];
+const M=[["market","🚜","Marketplace","Tractors and implements"],["prices","🥬","Mbare Prices","Crops, fruit, vegetables"],["weather","🌦️","Weather","Town forecasts"],["ai","🌱","AI Agronomist","Ask farming questions"],["reviews","⭐","Tractor Reviews","Admin column"],["chat","💬","Farmer Chat","No adverts"],["sell","🌽","Sell Produce","Verified sellers"],["sell","🔧","Sell Equipment","Verified sellers"]];
+menu.innerHTML=M.map(m=>`<div class="card" onclick="go('${m[0]}')"><div class="icon">${m[1]}</div><b>${m[2]}</b><p>${m[3]}</p></div>`).join('');
+function card(x){return `<div class="listing" onclick="detail('${x[0]}')"><div class="thumb">🚜</div><div><b>${x[0]}</b><div class="price">US$${x[1].toLocaleString()}</div><div class="muted">📍 ${x[2]}</div></div></div>`}
+function render(){let s=q.value.toLowerCase();listings.innerHTML=L.filter(x=>(!cat.value||x[3]==cat.value)&&x[0].toLowerCase().includes(s)).map(card).join('')||'No listings found.'}
+featured.innerHTML=L.slice(0,6).map(card).join('');render();
+function detail(t){let x=L.find(a=>a[0]==t);db.innerHTML=`<h2>${x[0]}</h2><div class="price">US$${x[1].toLocaleString()}</div><p>📍 ${x[2]}</p><p>${x[4]}</p><a class="btn" href="tel:+263772416197">Call 0772416197</a><a class="btn" href="https://wa.me/263772416197?text=${encodeURIComponent('Hello FRZ, interested in '+x[0])}">WhatsApp Seller</a>`;dlg.showModal()}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');scrollTo(0,0)}
+let n=Math.floor(Date.now()/864e5),adv=["Check soil moisture before irrigating.","Scout maize for fall armyworm early.","Fertilise moist soil, not dry leaves.","Clean tractor air filters weekly in dust.","Mulch onions to hold moisture.","Rotate tomatoes with legumes.","Black tractor smoke: check air filter first."];advice.textContent=adv[n%7];
+let R=[["【entity-Massey Ferguson¦canonical_name=Massey Ferguson】 375","Simple, economical, easy to repair in Zimbabwe."],["3-Disc Plough","Best for virgin soil. Sharp discs save fuel."],["【entity-New Holland¦canonical_name=New Holland】 70-66","Honest power and reliability."],["28 Dish Rhome","Levels seedbeds fast."]],r=R[n%4];rev.innerHTML=`<span class="tag">TODAY</span><h3>${r[0]}</h3><p>${r[1]}</p>`;
+const T={Harare:[-17.83,31.05],Bulawayo:[-20.15,28.58],Mutare:[-18.97,32.67],Gweru:[-19.45,29.82],Masvingo:[-20.07,30.83],Bindura:[-17.3,31.33],Marondera:[-18.19,31.55],Chinhoyi:[-17.37,30.2]};
+async function loadW(){let t=town.value;wbox.textContent='Loading '+t;try{let j=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${T[t][0]}&longitude=${T[t][1]}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Africa%2FHarare`)).json();wbox.innerHTML=`<h3>${t}</h3><p style="font-size:34px"><b>${j.current.temperature_2m}°C</b></p><p>Humidity ${j.current.relative_humidity_2m}% • Wind ${j.current.wind_speed_10m} km/h</p><p>${j.daily.temperature_2m_min[0]}° to ${j.daily.temperature_2m_max[0]}°C • Rain ${j.daily.precipitation_probability_max[0]}%</p>`}catch(e){wbox.textContent='Weather failed, check internet.'}}loadW();
+function ask(){let s=aiq.value.toLowerCase(),a='Give crop, stage, area and symptoms, or send Admin a photo on WhatsApp 0772416197.';if(s.includes('tomato'))a='Keep leaves dry, stake, mulch, potassium at flowering, scout tuta and blight.';if(s.includes('onion'))a='Transplant pencil-thick seedlings at 35-45 days, keep moist, stop nitrogen before bulbing.';if(s.includes('maize'))a='Basal at planting, top-dress knee height, scout armyworm twice weekly.';if(s.includes('tractor')||s.includes('smoke'))a='Black smoke: air filter or excess fuel. Blue: oil. White: coolant.';aia.textContent=a}
+let chats=JSON.parse(localStorage.getItem('frzchat')||'[]');function draw(){chatbox.innerHTML=chats.map(c=>`<div class="msg"><b>${c[0]}</b><br>${c[1]}</div>`).join('')||'Start discussion.'}
+function sendChat(){let m=cmsg.value;if(/(\$|usd|price|selling|for sale|077|078|http)/i.test(m)){alert('Adverts blocked in chat.');return}chats.push([cname.value||'Farmer',m.replace(/</g,'')]);localStorage.setItem('frzchat',JSON.stringify(chats));cmsg.value='';draw()}draw();
+function sell(){location.href='https://wa.me/263772416197?text='+encodeURIComponent(`FRZ SELLER\n${stype.value}\n${stitle.value}\nUS$${sprice.value}\n${sloc.value}\n${sphone.value}\nHP ${shp.value} Year ${syear.value} ${sdrive.value} Capacity ${scap.value}\n${sdesc.value}`)}
+</script></body></html>
