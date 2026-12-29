@@ -1,22 +1,22 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Farming Resources Zimbabwe</title>
 <style>
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}body{margin:0;background:#f4f6f4;color:#101828;padding-bottom:110px}
-header{background:#000;color:#fff;display:flex;align-items:center;gap:18px;padding:22px 20px}
-.logo{width:92px;height:92px;flex:none}.brand h1{margin:0;font-size:clamp(24px,6.5vw,36px);white-space:nowrap}.brand .zw{letter-spacing:.42em;font-weight:700;font-size:clamp(19px,5.5vw,30px);margin-top:4px}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}body{margin:0;background:#f4f6f4;color:#101828;padding-bottom:105px}
+header{background:#000;color:#fff;display:flex;align-items:center;gap:18px;padding:22px 20px}.logo{width:92px;height:92px;flex:none}
+.brand h1{margin:0;font-size:clamp(24px,6.5vw,36px);white-space:nowrap}.brand .zw{letter-spacing:.42em;font-weight:700;font-size:clamp(19px,5.5vw,30px);margin-top:4px}
 main{max-width:760px;margin:auto;padding:16px}
-.hero{border-radius:28px;color:#fff;text-align:center;padding:42px 22px;background:linear-gradient(rgba(20,30,20,.25),rgba(20,30,20,.45)),url('https://images.unsplash.com/photo-1592805144716-feeccccef5ac?w=1200') center/cover}
+.hero{border-radius:28px;color:#fff;text-align:center;padding:42px 22px;background:linear-gradient(rgba(20,30,20,.30),rgba(20,30,20,.50)),url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1200') center/cover}
 .hero small{color:#f2a7b3;letter-spacing:.28em;font-weight:700;line-height:1.7}.hero h2{font-size:clamp(34px,9vw,48px);margin:14px 0}.hero p{font-size:19px}
 .btn{border:0;border-radius:18px;padding:17px 24px;font-weight:800;font-size:18px;cursor:pointer}.red{background:#e0202e;color:#fff}.green{background:#159947;color:#fff}
 .card{background:#fff;border-radius:28px;padding:24px;margin:16px 0;box-shadow:0 3px 16px rgba(0,0,0,.05)}
 .search{display:flex;gap:12px}.search input{flex:1}
-input,select,textarea{width:100%;padding:16px;border:2px solid #e6e9ec;border-radius:18px;font-size:17px;margin:6px 0;background:#fff}
+input,select{width:100%;padding:16px;border:2px solid #e6e9ec;border-radius:18px;font-size:17px;margin:6px 0;background:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:#fff;border-radius:22px;padding:20px;font-weight:800;font-size:19px;cursor:pointer;box-shadow:0 3px 14px rgba(0,0,0,.05)}.tile small{display:block;font-weight:400;color:#667085;margin-top:5px;font-size:14px}
-.account{text-align:center}.account h2{margin:4px 0}.account p{color:#667085;font-size:18px;line-height:1.5}
-.authrow{display:flex;gap:14px}.authbtn{flex:1;background:#fff;border:5px solid #eef0f2;border-radius:22px;padding:20px;font-size:21px;font-weight:800;cursor:pointer;color:#101828}
-footer{background:#000;color:#fff;border-radius:28px;padding:28px 24px;text-align:center;margin:16px 0}footer h2{margin:0}footer .zw{letter-spacing:.55em;font-weight:800;font-size:24px;margin:12px 0}footer p{color:#d0d5dd;line-height:1.6}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;justify-content:space-around;padding:10px 4px 14px;border-top:1px solid #eee;z-index:10}
-nav button{background:none;border:0;font-weight:800;font-size:14px;cursor:pointer;padding:0 2px}
-nav .ic{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;margin:0 auto 4px}
+.account h2{margin:4px 0}.account>p{color:#344054;font-size:18px;line-height:1.5}
+.authrow{display:flex;gap:14px}.authbtn{flex:1;border:0;border-radius:20px;padding:20px;font-size:21px;font-weight:800;cursor:pointer;color:#fff}
+.signin{background:linear-gradient(90deg,#1769e0,#17a8d8)}.signup{background:linear-gradient(90deg,#f26a1b,#e0202e)}
+footer{background:#000;color:#fff;border-radius:28px;padding:34px 24px;text-align:center;margin:16px 0}footer h2{margin:0}footer .zw{letter-spacing:.55em;font-weight:800;font-size:24px;margin:16px 0}footer p{color:#eaecf0;line-height:1.6;font-size:17px}
+nav{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.65);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:28px;display:flex;justify-content:space-around;padding:10px 2px;box-shadow:0 8px 28px rgba(0,0,0,.16);z-index:10}
+nav button{background:none;border:0;font-weight:800;font-size:13px;cursor:pointer;color:#1677d2;padding:0 1px}nav span{display:block;font-size:25px;margin-bottom:3px}
 .hidden{display:none!important}.item{border-bottom:1px solid #eef0f2;padding:14px 0}.price{color:#12805c;font-weight:900}.row{display:flex;gap:12px}.row>*{flex:1}
 .chip{display:inline-block;background:#eef6ee;border-radius:999px;padding:8px 13px;margin:4px;font-weight:600;cursor:pointer}
 </style></head><body>
@@ -36,73 +36,73 @@ nav .ic{width:56px;height:56px;border-radius:50%;display:flex;align-items:center
 <div class="tile" data-go="tools">🧮 Crop Tools<small>Calculator and calendar</small></div>
 </div>
 <div class="card account"><h2>Your FRZ account</h2><p>Choose one to continue. Tap again to minimise.</p>
-<div class="authrow"><button class="authbtn" id="showIn">Sign in</button><button class="authbtn" id="showUp">Sign up</button></div>
+<div class="authrow"><button class="authbtn signin" id="showIn">Sign in</button><button class="authbtn signup" id="showUp">Sign up</button></div>
 <div id="authIn" class="hidden"><input id="inId" placeholder="Email"><input id="inPw" type="password" placeholder="Password"><button class="btn green" style="width:100%" id="doIn">Sign in</button><p><a href="#" id="forgot">Forgot password?</a></p></div>
 <div id="authUp" class="hidden"><input id="upName" placeholder="Full name"><input id="upEmail" placeholder="Email"><input id="upPhone" placeholder="Phone / WhatsApp +263..."><input id="upPlace" placeholder="Town / district"><input id="upPw" type="password" placeholder="Create password"><button class="btn red" style="width:100%" id="doUp">Create account</button></div>
 <p id="authMsg"></p><button class="btn green hidden" id="sellBtn">Apply to sell</button></div>
 <footer><h2>Farming Resources</h2><div class="zw">Zimbabwe</div><p>Marketplace, Mbare Musika prices, weather, crop tools and farmer chat for Zimbabwe farmers.</p><p>Verified sellers only. Payments are made directly between buyer and seller.</p><p>© 2026 FRZ. All rights reserved.</p></footer>
 </section>
-
 <section data-page="market" class="hidden"><div class="card"><h2>Marketplace</h2><div class="row"><button class="btn red" data-go="auction">Auction Room</button><button class="btn green" id="sellNow">Sell</button></div><div id="listings"></div></div></section>
 <section data-page="auction" class="hidden"><div class="card"><h2>Auction Room</h2><div id="auctions"></div></div></section>
 <section data-page="prices" class="hidden"><div class="card"><h2>Mbare Musika Prices</h2><p>Rotational crops, vegetables and fruit prices posted by admin.</p><div id="priceList"></div></div><div class="card"><h2>Input Prices</h2><div id="inputList"></div></div></section>
 <section data-page="chat" class="hidden"><div class="card"><h2>Farmer Chat</h2><div id="msgs"></div><input id="chatName" placeholder="Your name"><input id="chatText" placeholder="Message"><button class="btn green" id="sendChat">Send</button></div></section>
-<section data-page="crops" class="hidden"><div class="card"><h2>Crops</h2><div id="cropChips"></div><p id="cropInfo">Tap a crop for planting, spacing, fertiliser, pests and harvest guidance.</p></div></section>
-<section data-page="livestock" class="hidden"><div class="card"><h2>Livestock</h2><div id="stockChips"></div><p id="stockInfo">Tap an animal for feed, housing, breeding, diseases and daily care.</p></div></section>
+<section data-page="ai" class="hidden"><div class="card"><h2>FRZ AI Agronomist</h2><p>Welcome to FRZ. Ask me anything about farming.</p><div id="aiLog"></div><input id="aiQ" placeholder="Ask about crops, livestock, tractors."><button class="btn green" id="askBtn">Ask</button></div></section>
+<section data-page="crops" class="hidden"><div class="card"><h2>Crops</h2><div id="cropChips"></div><p id="cropInfo">Tap a crop for guidance.</p></div></section>
+<section data-page="livestock" class="hidden"><div class="card"><h2>Livestock</h2><div id="stockChips"></div><p id="stockInfo">Tap an animal for guidance.</p></div></section>
 <section data-page="weather" class="hidden"><div class="card"><h2>Weather</h2><select id="town"></select><p id="weatherInfo"></p></div></section>
 <section data-page="tools" class="hidden"><div class="card"><h2>Crop Calculator</h2><select id="calcCrop"></select><input id="ha" type="number" step="0.1" placeholder="Hectares, from 0.1"><input id="costHa" type="number" placeholder="Cost per hectare US$"><input id="yieldHa" type="number" placeholder="Yield per hectare"><input id="priceUnit" type="number" placeholder="Price per unit US$"><button class="btn green" id="calcBtn">Calculate</button><p id="calcOut"></p><h3>Crop Calendar</h3><div id="calendar"></div></div></section>
 <section data-page="more" class="hidden">
-<div class="card"><h2>FRZ AI Agronomist</h2><p>Welcome to FRZ. Ask me anything about farming.</p><div id="aiLog"></div><input id="aiQ" placeholder="Ask about crops, livestock, tractors..."><button class="btn green" id="askBtn">Ask</button></div>
-<div class="card"><h2>Tractor Reviews</h2><div class="item"><b>【entity-Massey Ferguson¦canonical_name=Massey Ferguson】 375</b><p>Studied experience: simple, strong hydraulics, spares widely available in Zimbabwe.</p></div><div class="item"><b>【entity-John Deere¦canonical_name=John Deere】 5055E</b><p>Studied experience: fuel efficient, comfortable, higher purchase price.</p></div></div>
+<div class="card"><h2>Tractor Reviews</h2><div class="item"><b>MF 375</b><p>Studied experience: simple, strong hydraulics, spares widely available in Zimbabwe.</p></div><div class="item"><b>JD 5055E</b><p>Studied experience: fuel efficient, comfortable, higher purchase price.</p></div></div>
 <div class="card"><h2>Support</h2><p>eamar.erny@yahoo.com<br>+263 77 241 6197</p><button class="btn red" id="signOut">Sign out</button></div>
 </section>
 </main>
 <nav>
-<button data-go="home" style="color:#d90429"><span class="ic" style="background:#fde8ec">🏠</span>Home</button>
-<button data-go="market" style="color:#12805c"><span class="ic" style="background:#dff5e6">🚜</span>Marketplace</button>
-<button data-go="prices" style="color:#b25e09"><span class="ic" style="background:#fdf0d5">📊</span>Prices</button>
-<button data-go="chat" style="color:#175cd3"><span class="ic" style="background:#e3edfd">💬</span>Chat</button>
-<button data-go="more" style="color:#7a3ea1"><span class="ic" style="background:#f1e6fa">☰</span>More</button>
+<button data-go="home"><span>🏠</span>Home</button>
+<button data-go="market"><span>🚜</span>Marketplace</button>
+<button data-go="prices"><span>📊</span>Prices</button>
+<button data-go="chat"><span>💬</span>Chat</button>
+<button data-go="ai"><span>🤖</span>AI</button>
+<button data-go="more"><span>☰</span>More</button>
 </nav>
 <script>
 var SB='https://fgxlwuytnilzfpzxkxme.supabase.co',KEY='sb_publishable_GBD-f7YwDkRCs5tyDKhu2A_rKSdh3sd',token=localStorage.getItem('frz_token')||'';
 function el(id){return document.getElementById(id)}
+function money(x){var p=(x.price!=null?x.price:(x.price_usd!=null?x.price_usd:x.amount));return p==null?'Price on enquiry':'US$'+Number(p).toLocaleString()}
 function go(page){document.querySelectorAll('[data-page]').forEach(function(s){s.classList.toggle('hidden',s.dataset.page!==page)});window.scrollTo(0,0);if(page==='market')loadListings();if(page==='prices')loadPrices();if(page==='auction')loadAuctions();if(page==='chat')loadChat()}
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
-var tips=['Scout maize for fall armyworm early in the morning, treat while larvae are small.','Dip cattle weekly in the rainy season to control ticks.','Test soil before buying fertiliser, guesswork wastes money.','Harvest tomatoes at breaker stage for distant markets.','Keep broiler water clean and cool, heat kills faster than disease.'],ti=0;
+var tips=['Scout maize for fall armyworm early in the morning, treat while larvae are small.','Dip cattle weekly in the rainy season to control ticks.','Test soil before buying fertiliser, guesswork wastes money.','Harvest tomatoes at breaker stage for distant markets.'],ti=0;
 el('advice').textContent=tips[0];setInterval(function(){ti=(ti+1)%tips.length;el('advice').textContent=tips[ti]},6000);
 el('showIn').onclick=function(){el('authIn').classList.toggle('hidden');el('authUp').classList.add('hidden')};
 el('showUp').onclick=function(){el('authUp').classList.toggle('hidden');el('authIn').classList.add('hidden')};
 function api(path,opts){opts=opts||{};opts.headers={'apikey':KEY,'Authorization':'Bearer '+(token||KEY),'Content-Type':'application/json'};return fetch(SB+path,opts).then(function(r){return r.json().then(function(j){return{ok:r.ok,data:j}})})}
-el('doUp').onclick=function(){api('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:el('upEmail').value,password:el('upPw').value,data:{name:el('upName').value,phone:el('upPhone').value,place:el('upPlace').value}})}).then(function(r){el('authMsg').textContent=r.ok?'Account created. Now sign in.':(r.data.msg||r.data.message||'Could not create account')})};
+el('doUp').onclick=function(){api('/auth/v1/signup',{method:'POST',body:JSON.stringify({email:el('upEmail').value,password:el('upPw').value,data:{name:el('upName').value,[STRIPPED] created. Now sign in.':(r.data.msg||r.data.message||'Could not create account')})};
 el('doIn').onclick=function(){api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:el('inId').value,password:el('inPw').value})}).then(function(r){if(r.ok&&r.data.access_token){token=r.data.access_token;localStorage.setItem('frz_token',token);el('authMsg').textContent='Welcome back to FRZ.';el('sellBtn').classList.remove('hidden')}else el('authMsg').textContent=r.data.error_description||r.data.msg||'Sign in failed'})};
 el('forgot').onclick=function(e){e.preventDefault();if(!el('inId').value)return alert('Type your email first');api('/auth/v1/recover',{method:'POST',body:JSON.stringify({email:el('inId').value})}).then(function(){alert('Reset email sent')})};
 el('signOut').onclick=function(){token='';localStorage.removeItem('frz_token');alert('Signed out');go('home')};
 el('sellBtn').onclick=function(){var sells=prompt('What do you want to sell?');if(!sells)return;api('/auth/v1/user').then(function(u){api('/rest/v1/seller_applications',{method:'POST',body:JSON.stringify({user_id:u.data.id,email:u.data.email,sells:sells})}).then(function(r){alert(r.ok?'Application sent, admin approval pending.':'Could not send application')})})};
-el('sellNow').onclick=function(){alert(token?'Approved sellers list with 3 to 5 photos. If not approved yet, apply to sell from Home.':'Sign in first, then apply to sell. Approved sellers only.')};
-var seedListings=[{title:'Massey Ferguson 440',price:9700,location:'Midlands',description:'Red, 2WD, ready to work.'},{title:'John Deere 5055E with 2 dish plough',price:17000,location:'Harare',description:'300 hours.'},{title:'New Holland 70-66',price:6000,location:'Zimbabwe',description:'Blue, strong hydraulics.'}];
-function renderListings(rows){el('listings').innerHTML=rows.length?rows.map(function(x){return '<div class="item"><b>'+x.title+'</b><br><span class="price">US$'+x.price+'</span> · '+x.location+'<p>'+(x.description||'')+'</p></div>'}).join(''):'No matching listing.'}
-function loadListings(f){renderListings(seedListings.filter(function(x){return !f||x.title.toLowerCase().indexOf(f.toLowerCase())>-1}));api('/rest/v1/listings?select=*&order=created_at.desc').then(function(r){if(r.ok&&r.data.length)renderListings(r.data.filter(function(x){return !f||x.title.toLowerCase().indexOf(f.toLowerCase())>-1}))}).catch(function(){})}
+el('sellNow').onclick=function(){alert(token?'Approved sellers list with 3 to 5 photos.':'Sign in first, then apply to sell. Approved sellers only.')};
+function renderListings(rows){el('listings').innerHTML=rows.length?rows.map(function(x){return '<div class="item"><b>'+x.title+'</b><br><span class="price">'+money(x)+'</span> · '+(x.location||'Zimbabwe')+'<p>'+(x.description||'')+'</p></div>'}).join(''):'No matching listing.'}
+function loadListings(f){api('/rest/v1/listings?select=*&order=created_at.desc').then(function(r){var rows=(r.ok&&r.data.length)?r.data:[{title:'MF 440',price:9700,location:'Midlands',description:'Red, 2WD, ready to work.'}];renderListings(rows.filter(function(x){return !f||x.title.toLowerCase().indexOf(f.toLowerCase())>-1}))}).catch(function(){renderListings([])})}
 el('searchBtn').onclick=function(){go('market');loadListings(el('q').value.trim())};
-function loadPrices(){var seed=[{board:'produce',item:'Tomatoes',unit:'sandak',price:18,movement:'up'},{board:'produce',item:'Onions',unit:'pocket',price:14,movement:'flat'},{board:'inputs',item:'Compound D',unit:'50kg',price:38,movement:'down'},{board:'inputs',item:'AN fertiliser',unit:'50kg',price:42,movement:'up'}];
-function draw(rows){function row(b){return rows.filter(function(x){return x.board===b}).map(function(x){return '<div class="item"><b>'+x.item+'</b> '+x.unit+' <span class="price">US$'+x.price+'</span> '+(x.movement==='up'?'📈':x.movement==='down'?'📉':'➖')+'</div>'}).join('')||'No prices yet.'}el('priceList').innerHTML=row('produce');el('inputList').innerHTML=row('inputs')}
-draw(seed);api('/rest/v1/prices?select=*&order=created_at.desc').then(function(r){if(r.ok&&r.data.length)draw(r.data)}).catch(function(){})}
-function loadAuctions(){el('auctions').innerHTML='<div class="item"><b>Ford 5000</b><br>Current bid <span class="price">US$3,800</span> · Harare</div>';api('/rest/v1/auctions?select=*').then(function(r){if(r.ok&&r.data.length)el('auctions').innerHTML=r.data.map(function(x){return '<div class="item"><b>'+x.title+'</b><br>Bid <span class="price">US$'+x.current_bid+'</span> · '+x.location+'</div>'}).join('')}).catch(function(){})}
+function loadPrices(){function draw(rows){function row(b){return rows.filter(function(x){return x.board===b}).map(function(x){return '<div class="item"><b>'+x.item+'</b> '+x.unit+' <span class="price">'+money(x)+'</span> '+(x.movement==='up'?'📈':x.movement==='down'?'📉':'➖')+'</div>'}).join('')||'No prices yet.'}el('priceList').innerHTML=row('produce');el('inputList').innerHTML=row('inputs')}
+draw([{board:'produce',item:'Tomatoes',unit:'sandak',price:18,movement:'up'},{board:'produce',item:'Onions',unit:'pocket',price:14,movement:'flat'},{board:'inputs',item:'Compound D',unit:'50kg',price:38,movement:'down'}]);
+api('/rest/v1/prices?select=*&order=created_at.desc').then(function(r){if(r.ok&&r.data.length)draw(r.data)}).catch(function(){})}
+function loadAuctions(){el('auctions').innerHTML='<div class="item"><b>Ford 5000</b><br>Current bid <span class="price">US$3,800</span> · Harare</div>';api('/rest/v1/auctions?select=*').then(function(r){if(r.ok&&r.data.length)el('auctions').innerHTML=r.data.map(function(x){return '<div class="item"><b>'+x.title+'</b><br>Bid <span class="price">US$'+Number(x.current_bid||x.starting_price||0).toLocaleString()+'</span> · '+(x.location||'Zimbabwe')+'</div>'}).join('')}).catch(function(){})}
 function loadChat(){api('/rest/v1/chat_messages?select=*&order=created_at.asc&limit=50').then(function(r){if(r.ok)el('msgs').innerHTML=r.data.map(function(x){return '<div class="item"><b>'+x.name+':</b> '+x.text+'</div>'}).join('')}).catch(function(){})}
 el('sendChat').onclick=function(){api('/rest/v1/chat_messages',{method:'POST',body:JSON.stringify({name:el('chatName').value||'Farmer',text:el('chatText').value})}).then(function(){el('chatText').value='';loadChat()})};
 var crops=['Maize','Tobacco','Cotton','Soya','Wheat','Onions','Tomatoes','Potatoes','Groundnuts','Sorghum','Millet','Sunflower','Sugar beans','Cabbage','Peppers'];
 el('cropChips').innerHTML=crops.map(function(c){return '<span class="chip">'+c+'</span>'}).join('');
-el('cropChips').onclick=function(e){if(e.target.className==='chip')el('cropInfo').textContent=e.target.textContent+': prepare land early, plant at correct spacing for your rainfall region, apply basal fertiliser at planting, top dress on time, scout weekly for pests and diseases, harvest at correct maturity and grade before selling.'};
+el('cropChips').onclick=function(e){if(e.target.className==='chip')el('cropInfo').textContent=e.target.textContent+': prepare land early, plant at correct spacing, basal fertiliser at planting, top dress on time, scout weekly, harvest at correct maturity and grade before selling.'};
 var stock=['Cattle','Goats','Sheep','Pigs','Broilers','Layers','Rabbits'];
 el('stockChips').innerHTML=stock.map(function(c){return '<span class="chip">'+c+'</span>'}).join('');
-el('stockChips').onclick=function(e){if(e.target.className==='chip')el('stockInfo').textContent=e.target.textContent+': clean water daily, balanced feed for age and production stage, dry ventilated housing, vaccination and parasite control on schedule, isolate sick animals early and record treatments.'};
+el('stockChips').onclick=function(e){if(e.target.className==='chip')el('stockInfo').textContent=e.target.textContent+': clean water daily, balanced feed, dry ventilated housing, vaccination and parasite control on schedule, isolate sick animals early.'};
 var towns=['Harare','Bulawayo','Mutare','Gweru','Kwekwe','Masvingo','Victoria Falls','Bindura','Marondera','Chinhoyi','Kadoma','Beitbridge'];
 el('town').innerHTML=towns.map(function(t){return '<option>'+t+'</option>'}).join('');
-function weather(){el('weatherInfo').textContent=el('town').value+': check for heavy rain and thunderstorms before spraying or travelling with produce. Secure seedlings, clear drainage, and keep livestock under shelter during storms.'}
+function weather(){el('weatherInfo').textContent=el('town').value+': watch heavy rain and thunderstorms before spraying or travelling with produce. Secure seedlings and clear drainage.'}
 el('town').onchange=weather;weather();
 el('calcCrop').innerHTML=crops.map(function(c){return '<option>'+c+'</option>'}).join('');
 el('calcBtn').onclick=function(){var c=el('ha').value*el('costHa').value,i=el('ha').value*el('yieldHa').value*el('priceUnit').value;el('calcOut').textContent=el('calcCrop').value+': cost US$'+c.toFixed(2)+' · income US$'+i.toFixed(2)+' · profit US$'+(i-c).toFixed(2)};
-el('calendar').innerHTML=['Oct-Nov: land preparation, first plantings','Nov-Dec: maize, soya, cotton planting','Jan-Feb: top dressing, weeding, pest scouting','Mar-Apr: early harvests, grading','May-Jul: wheat and winter crops','Aug-Sep: nurseries, irrigation crops'].map(function(x){return '<div class="item">'+x+'</div>'}).join('');
-el('askBtn').onclick=function(){var q=el('aiQ').value;el('aiLog').innerHTML+='<div class="item"><b>You:</b> '+q+'</div><div class="item"><b>FRZ AI:</b> Welcome. Tell me the crop or animal, your area, the stage, and what you are seeing, and I will guide you step by step.</div>';el('aiQ').value=''};
+el('calendar').innerHTML=['Oct-Nov: land preparation','Nov-Dec: maize, soya, cotton planting','Jan-Feb: top dressing and weeding','Mar-Apr: early harvests','May-Jul: wheat and winter crops','Aug-Sep: nurseries'].map(function(x){return '<div class="item">'+x+'</div>'}).join('');
+el('askBtn').onclick=function(){el('aiLog').innerHTML+='<div class="item"><b>You:</b> '+el('aiQ').value+'</div><div class="item"><b>FRZ AI:</b> Welcome. Tell me the crop or animal, your area, the stage, and what you are seeing, and I will guide you step by step.</div>';el('aiQ').value=''};
 if(token)el('sellBtn').classList.remove('hidden');
 </script></body></html>
